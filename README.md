@@ -23,10 +23,9 @@ It adds a **Calendar** app at `/calendar`, next to Mail in the app switcher:
 
 ## Compatibility
 
-**Requires `@open-workspace/core` 0.4.2 or later.** The test suites pass
-against 0.4.2 from npm and against core's `master` at
-iivankin/openworkspace@8d61918. `package.json` declares the peer dependency
-`"@open-workspace/core": ">=0.4.2"`.
+**Requires `@open-workspace/core` 0.5.0 or later.** 0.5.0 moved core's tables
+to `@open-workspace/core/schema`, so earlier releases don't work. `package.json`
+declares the peer dependency `"@open-workspace/core": ">=0.5.0"`.
 
 The calendar doesn't need the mail module. With it, Mail and Calendar share
 the app switcher.
@@ -230,18 +229,6 @@ MCP tools: `list_calendars`, `list_calendar_events`, `get_free_busy`,
 `cancel_booking` (write).
 
 ## Developing
-
-The dev dependencies on `@open-workspace/core` and `@open-workspace/email`
-point at tarballs in `.core/` (gitignored), packed from a checkout of
-iivankin/openworkspace, so the module is developed against core's `master`:
-
-```sh
-bun scripts/pack-core.ts ../openworkspace   # an installed checkout
-bun install
-```
-
-To work against the npm release instead, set both dev dependencies to
-`0.4.2` (or later) and delete `scripts/pack-core.ts`.
 
 ```sh
 bun run typecheck

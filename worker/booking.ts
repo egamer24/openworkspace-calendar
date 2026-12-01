@@ -4,9 +4,9 @@ import {
   hashToken,
   queueWebhookEvent,
   randomToken,
-  users,
 } from "@open-workspace/core/module";
 import type { Database } from "@open-workspace/core/module";
+import { users } from "@open-workspace/core/schema";
 import { and, asc, count, eq, gt, gte, lt } from "drizzle-orm";
 
 import {
@@ -658,7 +658,7 @@ export async function pruneBookings(db: Database) {
  * fails the request.
  */
 export function announceBooking(
-  context: { env: Env; defer: (task: Promise<unknown>) => void },
+  env: Env,
   kind: "created" | "cancelled",
   input: {
     booking: BookingRecord;
@@ -668,8 +668,8 @@ export function announceBooking(
 ) {
   const { booking, type } = input;
 
-  deferWebhookTask(context.defer, (eventId) =>
-    queueWebhookEvent(context.env, {
+  deferWebhookTask((eventId) =>
+    queueWebhookEvent(env, {
       eventId,
       eventType:
         kind === "created" ? BOOKING_CREATED_EVENT : BOOKING_CANCELLED_EVENT,

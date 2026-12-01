@@ -529,11 +529,11 @@ export const publicBookingRoutes = new Hono<AppEnv>()
       return notFoundPage(c, "This link is invalid or has expired.");
     }
 
-    announceBooking(
-      { env: c.env, defer: (task) => c.executionCtx.waitUntil(task) },
-      "cancelled",
-      { booking: found.booking, type: found.type, by: "guest" }
-    );
+    announceBooking(c.env, "cancelled", {
+      booking: found.booking,
+      type: found.type,
+      by: "guest",
+    });
 
     return page(c, {
       title: "Booking cancelled",
@@ -576,11 +576,11 @@ export const publicBookingRoutes = new Hono<AppEnv>()
       });
     }
 
-    announceBooking(
-      { env: c.env, defer: (task) => c.executionCtx.waitUntil(task) },
-      "created",
-      { booking: moved.value.booking, type: found.type, by: "guest" }
-    );
+    announceBooking(c.env, "created", {
+      booking: moved.value.booking,
+      type: found.type,
+      by: "guest",
+    });
 
     const tz =
       fields.tz && isValidTimeZone(fields.tz)
@@ -750,11 +750,11 @@ export const publicBookingRoutes = new Hono<AppEnv>()
       });
     }
 
-    announceBooking(
-      { env: c.env, defer: (task) => c.executionCtx.waitUntil(task) },
-      "created",
-      { booking: booked.value.booking, type, by: "guest" }
-    );
+    announceBooking(c.env, "created", {
+      booking: booked.value.booking,
+      type,
+      by: "guest",
+    });
 
     return c.redirect(
       `${BOOKING_PATH}/manage/${encodeURIComponent(booked.value.token)}${query({ tz: timeZone, done: "booked" })}`,

@@ -6,10 +6,10 @@ import {
   randomToken,
   requireAuth,
   requirePermission,
-  users,
   zValidator,
 } from "@open-workspace/core/module";
 import type { AppEnv } from "@open-workspace/core/module";
+import { users } from "@open-workspace/core/schema";
 import { and, asc, count, eq } from "drizzle-orm";
 import { Hono } from "hono";
 import type { Context } from "hono";
@@ -77,9 +77,6 @@ function failure(c: Context<AppEnv>, value: Failure) {
 
 const notFound = (c: Context<AppEnv>, what: string) =>
   apiError(c, 404, "NOT_FOUND", `${what} not found`);
-
-const defer = (c: Context<AppEnv>) => (task: Promise<unknown>) =>
-  c.executionCtx.waitUntil(task);
 
 function feedUrl(c: Context<AppEnv>, token: string) {
   return new URL(`/api/calendar-feeds/${token}.ics`, c.req.url).toString();
@@ -463,7 +460,7 @@ const calendarRoutes = new Hono<AppEnv>()
         return notFound(c, "Booking");
       }
 
-      announceBooking({ env: c.env, defer: defer(c) }, "cancelled", {
+      announceBooking(c.env, "cancelled", {
         booking,
         type,
         by: "host",
